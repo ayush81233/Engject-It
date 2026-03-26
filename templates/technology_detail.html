@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>{{ tech.title }} | EngJect It</title>
+
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- TITLE -->
+<div class="card">
+    <h1>{{ tech.title }}</h1>
+
+    {% if tech.image %}
+    <img src="{{ tech.image }}" class="tech-img">
+    {% endif %}
+
+    {% if tech.overview %}
+    <p>{{ tech.overview }}</p>
+    {% endif %}
+</div>
+
+
+<!-- HISTORY -->
+{% if tech.history %}
+<div class="card">
+    <h2>📜 History</h2>
+    <p>{{ tech.history }}</p>
+</div>
+{% endif %}
+
+
+<!-- APPLICATIONS -->
+{% if tech.applications %}
+<div class="card">
+    <h2>⚙ Applications</h2>
+    <p>{{ tech.applications }}</p>
+</div>
+{% endif %}
+
+
+<!-- ADVANTAGES -->
+{% if tech.advantages %}
+<div class="card">
+    <h2>✅ Advantages</h2>
+    <ul>
+        {% for item in tech.advantages %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+
+<!-- CHALLENGES -->
+{% if tech.challenges %}
+<div class="card">
+    <h2>⚠ Challenges</h2>
+    <ul>
+        {% for item in tech.challenges %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+
+<!-- FUTURE -->
+{% if tech.future_scope %}
+<div class="card">
+    <h2>🚀 Future Scope</h2>
+    <ul>
+        {% for item in tech.future_scope %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+
+<!-- 🔥 AI PROJECT IDEAS -->
+{% if tech.projects %}
+<div class="card">
+    <h2>🤖 Engineering Project Ideas</h2>
+    <ul>
+        {% for idea in tech.projects %}
+        <li>{{ idea }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+
+<!-- 📄 RESEARCH -->
+{% if tech.papers %}
+<div class="card">
+    <h2>📄 Research Papers</h2>
+    {% for paper in tech.papers %}
+    <p>
+        <a href="{{ paper.link }}" target="_blank">
+            {{ paper.title }}
+        </a>
+    </p>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+<!-- 🌐 SOURCES -->
+{% if tech.sources %}
+<div class="card">
+    <h2>🌐 Sources</h2>
+    {% for s in tech.sources %}
+    <p>
+        <a href="{{ s.link }}" target="_blank">
+            {{ s.title }}
+        </a>
+    </p>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+<!-- 📰 CURRENT SITUATION -->
+<div class="card">
+
+<h2>📰 Current Global Situation</h2>
+
+{% if tech.current_situation %}
+
+    {% for news in tech.current_situation %}
+    <div style="margin-bottom:15px">
+
+        <strong>{{ news.title }}</strong>
+
+        <p style="font-size:14px;color:#94a3b8;">
+            {{ news.description }}
+        </p>
+
+        <a href="{{ news.link }}" target="_blank">
+            Source: {{ news.source }}
+        </a>
+
+    </div>
+    {% endfor %}
+
+{% else %}
+
+<p>No recent developments found.</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>
